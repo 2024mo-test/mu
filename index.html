@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <title>국가유산관련법령 모의고사</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- 부트스트랩 CSS 추가 -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 부트스트랩 JS 및 제이쿼리 추가 -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        /* 1️⃣ 전체 기본값: 시험지 본문 */
+        body {
+            font-family: 'Noto Serif KR', serif;
+            color: #000;
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+        body {
+            background-color: #e0e0e0;
+            /* 전체 배경 명암 처리 */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 20px;
+        }
+
+        /* 전체 컨테이너 */
+        .container {
+            width: 25cm;
+            /* 전체 시험지 크기 */
+            background-color: white;
+            /* 시험지 영역을 화이트로 */
+            margin: 0 auto;
+            /* 중앙 정렬 */
+            padding: 50px;
+            box-sizing: border-box;
+            margin-bottom: 30px;
+        }
+
+        /* 페이지 하단의 이전/다음 버튼 */
+        .footer {
+            position: absolute;
+            bottom: -60px;
+            /* 문제지 박스 외곽 경계선 아래에 위치 */
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+            /* 버튼과 좌우 화면 끝 사이 간격 */
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            width: auto;
+            /* 버튼의 너비가 경계선을 넘지 않게 자동으로 조정 */
+        }
+
+        /* 헤드 영역 */
+        .header {
+            width: 100%;
+            max-width: 24cm;
+            /* 18cm로 고정된 시험지 폭 */
+            height: 50px;
+            border: 2px solid black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            /* 상단 패딩 */
+
+            box-sizing: border-box;
+            background-color: rgba(220, 220, 220, 0.5);
+            /* 약한 회색 배경 */
+            line-height: 50px;
+        }
+
+        .left-header {
+            padding-left: 20px;
+            /* 좌측 텍스트를 안으로 넣음 */
+        }
+
+        .right-header {
+            padding-right: 40px;
+            /* 우측 텍스트를 안으로 넣음 */
+        }
+
+        /* 문제 영역의 좌우 배치 대신 위아래 배치 */
+        .problem-area {
+            width: 22cm;
+            border: none;
+            /* 외곽 경계선 제거 */
+            padding: 40px;
+            box-sizing: border-box;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            /* 세로 방향으로 배치 */
+            position: relative;
+            font-size: 17px !important;
+        }
+
+        /* 문제 영역에 임시 배경 컬러 추가 */
+        .question {
+            margin-bottom: 23px !important;
+            /* 질문지와 질문지 사이 간격 줄이기 */
+            padding: 5px;
+            background-color: transparent;
+            /* 문제 내부는 흰색으로 강조 */
+
+            box-sizing: border-box;
+        }
+
+        /* 질문 텍스트 줄바꿈 설정 */
+        .question p {
+            margin: 8px;
+            /* 질문지와 답지 사이 간격 줄이기 */
+            text-indent: -1em;
+            /* 질문 번호 바로 아래에서 시작되지 않도록 */
+            padding-left: 0.5em;
+            /* 첫 줄 이후 줄 시작을 동일하게 맞춤 */
+        }
+
+        .choices {
+            margin-top: 0px !important;
+            /* 질문지와 답지 사이 간격을 줄이기 */
+        }
+
+        /* 선택지 텍스트 줄바꿈 설정 */
+        .choices .choice {
+            text-indent: -1.5em;
+            /* 선택지 번호 바로 아래에서 줄이 시작되지 않도록 */
+            padding-left: 2em;
+            /* 첫 줄 이후 줄 시작을 동일하게 맞춤 */
+            margin-bottom: 5px;
+        }
+
+        /* 선택지 버튼 활성화 */
+        .choice-button {
+            width: 30px;
+            /* 선택지 버튼의 넓이 */
+            height: 30px;
+            /* 선택지 버튼의 높이 */
+            line-height: 30px;
+            /* 텍스트를 중앙에 배치 */
+            text-align: center;
+            /* 텍스트 중앙 정렬 */
+            border-radius: 50%;
+            /* 둥근 버튼 */
+            padding: 0;
+            /* 추가 여백 없음 */
+            margin-right: 5px;
+            /* 선택지 텍스트와의 간격 */
+            cursor: pointer;
+            box-sizing: border-box;
+            /* 테두리와 내부 여백을 포함한 크기 정의 */
+            position: relative;
+            /* ✔ 표시 위치 기준 */
+        }
+
+        .choice-button.selected::after {
+            content: '✔';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -45%);
+            /* 중심에서 약간 위 */
+            font-size: 19px;
+            font-weight: bold;
+
+            pointer-events: none;
+        }
+
+        .choice-button.selected.correct::after {
+            color: black;
+        }
+
+        /* 오답인 경우 (빨강) */
+        .choice-button.selected.incorrect::after {
+            color: red;
+        }
+
+        /* 버튼에 마우스를 올렸을 때 투명한 원형 실선 유지 */
+        .choice-button:hover {
+            border-color: transparent;
+            /* 여전히 투명 */
+        }
+
+        .choices-horizontal {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            /* 줄바꿈 허용 (선택사항); 2유형 */
+            gap: 10px;
+        }
+
+        .choices-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 20px;
+            /* 세로(위 아래 간격) 10px, 가로(좌우 간격) 30px 간격 ; 3유형 */
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 13cm;
+            /* 가로 13cm */
+            height: 7cm;
+            /* 세로 7cm */
+            border-radius: 10px;
+            /* 각 모서리 레디우스 10px */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            /* 상단 약한 명암 처리 */
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            /* 좌우 정렬 */
+            align-items: center;
+            /* 내용 수직 중앙 정렬 */
+            font-size: 20px;
+            /* 상단 폰트 크기 */
+            font-weight: bold;
+            padding-bottom: 10px;
+            border-bottom: 1px solid lightgray;
+            /* 상단 구분선 */
+            height: 40px;
+            /* 상단의 높이 고정 */
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            /* 확인 버튼 우측 정렬 */
+            border-top: none;
+            /* 보이지 않게 투명 처리 */
+        }
+
+        .modal-body {
+            padding: 6px;
+            font-size: 16px;
+            /* 텍스트 폰트 크기 */
+            line-height: 1.5;
+            /* 줄 간격 설정 */
+        }
+
+        button.confirm-button {
+            width: 50px;
+            /* 버튼의 너비 */
+            height: 30px;
+            /* 버튼의 높이 */
+            padding: 3px 3px;
+            /* 내부 여백 조정 */
+            margin: 0;
+            /* 외부 여백 제거 */
+            line-height: normal;
+            /* 텍스트가 중앙에 위치하도록 */
+            border-radius: 10px;
+            /* 모서리 둥글게 */
+            background-color: rgb(161, 160, 160);
+            /* 버튼 배경색 (녹색) */
+            color: white;
+            /* 버튼 글씨색 */
+            font-size: 16px;
+            /* 폰트 크기 */
+            border: none;
+            /* 테두리 제거 */
+            cursor: pointer;
+            /* 커서 모양 변경 */
+        }
+
+        button.confirm-button:hover {
+            background-color: #45a049;
+            /* 마우스 오버 시 버튼 색상 */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* 2️⃣ 문제 본문 */
+        .question p {
+            font-family: 'Noto Serif KR', serif;
+            margin-bottom: 14px;
+        }
+
+        /* 3️⃣ 보기 문장 */
+        .choice {
+            font-family: 'Noto Serif KR', serif;
+            line-height: 1.8;
+        }
+
+        /* 4️⃣ 법조문 */
+        .modal-body p {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        /* 5️⃣ 버튼·UI는 고딕 */
+        button,
+        .choice-button,
+        .modal-header,
+        .confirm-button,        
+        .navbar {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* 6️⃣ 문제 번호 강조 */
+        .question>p {
+            font-weight: 600;
+        }
+
+        /* 7️⃣ 보기 번호(①②③④) */
+        .choice-button {
+            font-weight: 600;
+            margin-right: 6px;
+
+        }
+
+        /* 8️⃣ 문제 본문 크기 (실제 시험지 기준) */
+        .question p {
+            font-size: 15.7px;
+            line-height: 1.7;
+        }
+
+        /* 9️⃣ 선택지 문장 */
+        .choice {
+            font-size: 15.7px;
+            line-height: 1.75;
+        }
+
+        /* 🔟 법조문 */
+        .modal-body p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* 선택지 번호 원 안 숫자 강조 완전 제거 */
+        .choice-button {
+            font-weight: 500;
+            /* 기본 두께 */
+            font-size: 15.7px;
+            /* 선택지 텍스트와 동일 */
+            font-family: 'Noto Serif KR', serif;
+
+            /* 클릭은 되되, 시험지처럼 보이게 */
+            cursor: pointer;
+        }
+    </style>
+    <style>
+        #startBtn {
+            width: 68px;
+            height: 32px;
+
+            /* 글자 중앙 정렬 (핵심) */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 0;
+            /* 🔥 핵심 1 */
+            white-space: nowrap;
+            /* 🔥 핵심 2 */
+
+            font-size: 15px;
+            font-weight: 500;
+
+            /* 완만한 테두리 */
+            border-radius: 8px;
+            border: 1px solid #bbb;
+
+            background-color: #f2f2f2;
+            cursor: pointer;
+
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        /* 마우스 오버 */
+        #startBtn:hover {
+            background-color: #dcdcdc;
+            border-color: #999;
+        }
+
+        /* 클릭 불가 상태 */
+        #startBtn:disabled {
+            background-color: #eee;
+            color: #aaa;
+            cursor: default;
+        }
+    </style>
+
+    <script>
+        function handleChoiceClick(element, isCorrect, modalId) {
+            const questionBox = element.closest('.question'); // 해당 문제 영역
+            const buttons = questionBox.querySelectorAll('.choice-button');
+
+            // 기존 선택 해제 및 클래스 제거
+            buttons.forEach(btn => {
+                btn.classList.remove('selected', 'correct', 'incorrect');
+            });
+
+            // 새 선택 적용
+            element.classList.add('selected');
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('incorrect');
+            }
+
+            // 정오답 처리
+            const answerText = document.getElementById(modalId).querySelector('#answerText');
+            answerText.textContent = isCorrect ? '정답입니다!' : '오답입니다.';
+            document.getElementById(modalId).style.display = "block";
+        }
+    </script>
+    <script>
+        function openAnswerModal(isCorrect, modalId) {
+            // 정답 여부 설정
+            const answerText = document.getElementById(modalId).querySelector('#answerText');
+            answerText.textContent = isCorrect ? '정답입니다!' : '오답입니다.';
+
+            // 모달창 열기
+            document.getElementById(modalId).style.display = "block";
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+
+    </script>
+    <style>
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+        }
+    </style>
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+        document.addEventListener('selectstart', function (e) {
+            e.preventDefault();
+        });
+    </script>
+
+</head>
+
+<body>
+
+    <!-- 전체 컨테이너 -->
+    <div class="container">
+        <!-- 헤드 영역 -->
+        <div class="header">
+            <div class="left-header">
+                <h1 style="font-size: 24px; font-weight: 550; line-height: normal;">무형유산법 예비모의고사</h1>
+                <!-- 수동 입력 -->
+            </div>
+            <div class="right-header">
+                <h3 style="font-size: 20px; line-height: normal;"> (2026. 12) </h3> <!-- 수동 입력 -->
+            </div>
+        </div>
+        <!-- 문제 영역 -->
+        <div class="problem-area">
+            <!-- 좌측 문제 칸 -->
+            <div class="left-column">                
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>1. 무형유산의 보전 및 진흥에 관한 법령상 용어의 정의에 관한 설명으로 옳지 않은 것은?  </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal1')">①</span>
+                            “보유자”란 이 법에 따라 인정되어 무형유산의 기능, 예능 등을 전형대로 체득ㆍ실현할 수 있는 사람을 말한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal1')">②</span>
+                            “보유단체”란 이 법에 따라 인정되어 무형유산의 기능, 예능 등을 전형대로 체득ㆍ실현할 수 있는 단체를 말한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal1')">③</span>
+                            “이수자”란 이 법에 따라 전수교육을 받은 사람을 말한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal1')">④</span> 
+                            “전승자”란 보유자, 보유단체, 전승교육사, 이수자를 말한다.    
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal1" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal1')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제2조 제6호 <br> 6. “이수자”란 제26조제1항에 따라 전수교육 이수증을 받은 사람을 말한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>2. 무형유산의 보전 및 진흥에 관한 법령상 무형유산의 대상이 아닌 것은? 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal2')">①</span>
+                            한의약, 농경ㆍ어로 등에 관한 전통지식 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal2')">②</span>
+                            구전 전통 및 표현
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal2')">③</span>
+                            의식주, 신앙 등에 관한 풍속
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal2')">④</span>
+                            전통적 놀이ㆍ축제 및 기예ㆍ무예
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal2" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal2')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제2조 제1호 <br> 1. “무형유산”이란 「국가유산기본법」 제3조제4호에 해당하는 유산으로서 다음 각 목의 것을 말한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>                
+                <!-- ✅ 2유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>3. 무형유산의 보전 및 진흥에 관한 법령상 “전승자”에 해당하는 사람 또는 단체를 모두 고른 것은? 
+                    </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+                        <p>ㄱ. 명예보유자 인정을 받은 보유자 및 전승교육사</p>
+                        <p>ㄴ. 보유단체</p>
+                        <p>ㄷ. 국가무형유산의 보유자, 보유단체 또는 전승교육사로부터 해당 국가무형유산의 전수교육을 3년 이상 이수한 사람</p>
+                        <p>ㄹ. 무형유산을 지역적 또는 역사적으로 공유하며 일정한 유대감 및 정체성을 가지고 자발적으로 무형유산을 실현ㆍ향유함으로써 전승하고 있는 전승공동체</p>                        
+                    </div>
+                    <div class="choices choices-horizontal" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal3')">①</span>
+                            ㄱ, ㄴ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal3')">②</span>
+                            ㄱ. ㄴ. ㄷ. ㄹ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal3')">③</span>
+                            ㄴ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal3')">④</span>
+                            ㄴ. ㄹ
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal3" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal3')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제2조 제7호 <br> 7. “전승자”란 제3호부터 제6호까지의 어느 하나에 해당하는 사람 또는 단체를 말한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>           
+                <!-- ✅ 1유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>4. 무형유산의 보전 및 진흥에 관한 법령상 “기본원칙”에 관한 내용이다. 빈칸에 알맞은 것은?  </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+                        <p>o. 무형유산의 보전 및 진흥은 <span>( ㄱ )</span> 유지를 기본원칙으로 하며, 다음 각 호의 사항이 포함되어야 한다. <br>
+                            1. 민족정체성 함양 <br>
+                            2. <span>( ㄴ )</span>의 계승 및 발전  <br>
+                            3. 무형유산의 가치 구현과 향상 </p>
+                    </div>
+                    <div class="choices" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal4')">①</span>
+                            ㄱ; 전형(典型),  ㄴ; 전통문화
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal4')">②</span>
+                            ㄱ; 원형(原型),  ㄴ; 전통문화
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal4')">③</span>
+                            ㄱ; 전형(典型),  ㄴ; 무형유산
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal4')">④</span>
+                            ㄱ; 원형(原型),  ㄴ; 무형유산
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal4" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal4')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제3조  <br> 제3조(기본원칙) 무형유산의 보전 및 진흥은 전형 유지를 기본원칙으로 하며, 다음 각 호의 사항이 포함되어야 한다. 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>5. 무형유산의 보전 및 진흥에 관한 법령상 국가와 지방자치단체 및 전승자의 책무에 관한 내용이다. 옳지 않은 것은? 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal5')">①</span>
+                            국가는 무형유산의 보전 및 진흥을 위한 종합적인 시책을 수립하고 시행하여야 한다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal5')">②</span>
+                            지방자치단체는 국가의 시책과 지역적 특색을 고려하여 무형유산의 보전 및 진흥을 위한 시책을 수립ㆍ추진하여야 한다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal5')">③</span>
+                            국가와 지방자치단체는 해당 책무를 다하기 위하여 국가무형유산의 보유자 등 전승자를 확보하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal5')">④</span>
+                            무형유산의 전승자는 전승활동을 충실히 수행함으로써 무형유산의 계승 및 발전을 위하여 노력하여야 한다.  
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal5" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal5')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제4조 제3항  <br> ③ 국가와 지방자치단체는 제1항 및 제2항에 따른 책무를 다하기 위하여 이에 수반하는 예산을 확보하여야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>6. 무형유산의 보전 및 진흥에 관한 법령상 무형유산기본계획의 수립. 시행에 관한 설명으로 옳지 않는 것은?   </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal6')">①</span>
+                            국가유산청장은 특별시장ㆍ광역시장ㆍ특별자치시장ㆍ도지사 또는 특별자치도지사(이하 “시ㆍ도지사”라 한다)와의 협의를 거쳐 기본계획을 5년마다 수립하여야 한다.  
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal6')">②</span>
+                            국가유산청장은 기본계획을 수립하면 이를 시ㆍ도지사에게 알리고, 관보(官報) 등에 고시하여야 한다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal6')">③</span>
+                            국가유산청장 및 시ㆍ도지사는 기본계획에 관한 연도별 시행계획(이하 “시행계획”이라 한다)을 수립ㆍ시행하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal6')">④</span>
+                            국가유산청장은 시행계획을 수립. 시행하는 경우 미리 전승자, 관련 단체 및 전문가 등의 의견을 들어야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal6" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal6')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제7조 제2항 <br>  ② 국가유산청장은 기본계획을 수립하는 경우 미리 전승자, 관련 단체 및 전문가 등의 의견을 들어야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>7. 무형유산의 보전 및 진흥에 관한 법령상 무형유산기본계획에 포함되는 사항이 아닌 것은?  
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal7')">①</span>
+                            무형유산의 보전 및 진흥을 위한 재원 확보 및 배분에 관한 사항 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal7')">②</span>
+                            무형유산의 교육, 전승 및 전문인력 육성에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal7')">③</span>
+                            무형유산의 보유자 및 명예보유자에 대한 예우에 관한 사항
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal7')">④</span>
+                            무형유산의 국제화에 관한 사항
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal7" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal7')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제7조 제1항 <br> (무형유산기본계획의 수립) ① 국가유산청장은 특별시장ㆍ광역시장ㆍ특별자치시장ㆍ도지사 또는 특별자치도지사(이하 “시ㆍ도지사”라 한다)와의 협의를 거쳐 무형유산의 보전 및 진흥을 위하여 다음 각 호의 사항이 포함된 기본계획(이하 “기본계획”이라 한다)을 5년마다 수립하여야 한다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- ✅ 1유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>8. 무형유산의 보전 및 진흥에 관한 법령상 시행계획의 수립ㆍ시행 등에 관한 내용이다. 빈칸에 알맞는 것은?   </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+                        <p>o. 특별시장ㆍ광역시장ㆍ특별자치시장ㆍ도지사 또는 특별자치도지사(이하 “시ㆍ도지사”라 한다)는 법 제8조제2항에 따라 해당 연도 시행계획과 전년도 추진실적을 매년 <span>( ㄱ )</span>까지 국가유산청장에게 제출하여야 한다.   </p>
+                        <p>o. 국가유산청장 및 시ㆍ도지사는 법 제8조제3항에 따라 해당 연도의 시행계획을 매년 <span>( ㄴ )</span>까지 해당 기관의 인터넷 홈페이지에 공고하여야 한다.  </p>                            
+                    </div>
+                    <div class="choices" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal8')">①</span>
+                            ㄱ: 12월 31일, ㄴ: 1월 31일 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal8')">②</span>
+                            ㄱ: 12월 31일, ㄴ: 2월 말일 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal8')">③</span>
+                            ㄱ: 1월 31일, ㄴ: 1월 31일  
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal8')">④</span>
+                            ㄱ: 1월 31일, ㄴ: 2월 말일 
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal8" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal8')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 시행령 제3조 제2, 3항  <br> 법조문 참조 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>9. 무형유산의 보전 및 진흥에 관한 법령상 시행계획의 수립ㆍ시행 등에 관한 설명으로 옳지 않는 것은?  </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal9')">①</span>
+                            기본계획에 관한 연도별 시행계획은 시ㆍ도지사 외 국가유산청장도 수립ㆍ시행하여야 한다.  
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal9')">②</span>
+                            시ㆍ도지사는 해당 연도의 시행계획 및 전년도 추진실적을 매년 1월 31일까지 국가유산청장에게 제출하여야 한다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal9')">③</span>
+                            무형유산의 보전 및 진흥을 위한 재원 확보 및 배분에 관한 사항은 시행계획에 포함된다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal9')">④</span> 
+                            국가유산청장은 기본계획, 해당 연도 시행계획 및 전년도 추진실적을 확정한 후 지체 없이 국회 소관 상임위원회에 제출하여야 한다.     
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal9" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal9')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 시행령 제3조 제1항 <br> 제3조(시행계획의 수립) ① 법 제8조제1항에 따른 시행계획(이하 “시행계획”이라 한다)에는 다음 각 호의 사항이 포함되어야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>               
+                <!-- ✅ 1유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>10. 무형유산의 보전 및 진흥에 관한 법령상 국가무형유산의 지정 등을 위한 조사계획의 수립에 관한 내용이다. 빈칸에 알맞은 것은?    </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+                        <p>o. 국가유산청장은「국가유산기본법」제9조에 따른 국가유산위원회의 심의를 거쳐 국가무형유산의 지정 및 국가무형유산의 보유자, 보유단체의 인정을 위한 조사계획을 매년 <span>( ㄱ )</span>까지 수립해야 한다.  </p>
+                        <p>o. 국가유산청장은 해당 조사계획을 <span>( ㄴ )</span> 이상 국가유산청의 인터넷 홈페이지에 공고해야 한다.  </p>                            
+                    </div>
+                    <div class="choices" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal10')">①</span>
+                            ㄱ: 1월 31일,  ㄴ: 30일 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal10')">②</span>
+                            ㄱ: 1월 31일,  ㄴ: 60일 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal10')">③</span>
+                            ㄱ: 2월 말일,  ㄴ: 30일   
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal10')">④</span>
+                            ㄱ: 2월 말일,  ㄴ: 60일  
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal10" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal10')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 시행규칙 제2조 제1, 2항  <br> 법조문 참조 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>11. 무형유산의 보전 및 진흥에 관한 법령상 국가무형유산의 지정 기준에 해당하지 않은 것은?   </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal11')">①</span>
+                            문헌, 기록, 구술 등의 자료를 통하여 오랫동안 지속되어 왔음을 증명할 수 있는 것으로서 학술적 가치가 있는 것
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal11')">②</span>
+                            제작 기법 및 관련 지식이 전통성과 고유성을 지닌 것으로서 기술적 가치가 있는 것
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal11')">③</span>
+                            지역 또는 한국의 전통문화로서 대표성을 지닌 것
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal11')">④</span> 
+                            사회문화적 환경에 대응하고 세대 간의 전승을 통하여 그 전형을 유지하고 있는 것    
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal11" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal11')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 시행령 제14조 제1항 <br> (국가무형유산의 지정) ① 국가무형유산의 지정 대상 및 기준은 별표 1과 같다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>12. 무형유산의 보전 및 진흥에 관한 법령상 국가무형유산의 지정 대상에 해당하지 않은 것은?  </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal12')">①</span>
+                            전승공예품 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal12')">②</span>
+                            언어표현, 구비전승(口碑傳承)
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal12')">③</span>
+                            절기풍속(節氣風俗)
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal12')">④</span>
+                            민간신앙의례
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal12" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal12')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 시행령 제14조 제1항 <br> (국가무형유산의 지정) ① 국가무형유산의 지정 대상 및 기준은 별표 1과 같다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- ✅ 2유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>13. 무형유산의 보전 및 진흥에 관한 법령상 국가유산청장이 지정된 국가긴급보호무형유산에 대하여 할 수 있는 지원을 모두 고른 것은?
+                    </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+                        <p>ㄱ. 예술적, 기술적, 과학적 연구</p>
+                        <p>ㄴ. 전승자 발굴</p>
+                        <p>ㄷ. 전수교육 및 전승활동</p>
+                        <p>ㄹ. 국가긴급보호무형유산의 전승교육사 인정</p>  
+                        <p>ㅁ. 무형유산의 기록</p>                      
+                    </div>
+                    <div class="choices choices-horizontal" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal13')">①</span>
+                            ㄱ, ㄴ, ㄷ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal13')">②</span>
+                            ㄱ. ㄴ. ㄷ. ㅁ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal13')">③</span>
+                            ㄴ, ㄷ, ㄹ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal13')">④</span>
+                            ㄴ. ㄷ. ㄹ. ㅁ
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal13" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal13')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제13조 제2항  <br> ② 국가유산청장은 제1항에 따라 지정된 국가긴급보호무형유산에 대하여는 다음 각 호에 해당하는 지원을 할 수 있다. 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>                
+                <div class="question">
+                    <p>14. 무형유산의 보전 및 진흥에 관한 법령상 국가긴급보호무형유산의 지정에 관한 설명으로 옳지 않은 것은?  </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal14')">①</span>
+                            국가긴급보호무형유산의 지정은 특히 소멸할 위험에 처한 무형유산을 긴급히 보전하기 위해서 할 수 있다.   
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal14')">②</span>
+                            국가유산청장은 국가유산위원회의 심의를 거칠 시간적 여유가 없을 때 국가긴급보호무형유산을 지정할 수 있다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal14')">③</span>
+                            국가유산청장은 지정된 국가긴급보호무형유산에 대하여 전승자 발굴 등의 지원을 할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal14')">④</span>
+                            국가긴급보호무형유산의 지정은 그 취지와 내용을 관보에 고시한 날부터 그 효력을 발생한다.    
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal14" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal14')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제13조 제1항  <br> (국가긴급보호무형유산의 지정) ① 국가유산청장은 국가유산위원회의 심의를 거쳐 무형유산 중에서 특히 소멸할 위험에 처한 무형유산을 긴급히 보전하기 위하여 국가긴급보호무형유산으로 지정할 수 있다. 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>15. 무형유산의 보전 및 진흥에 관한 법령상 국가무형유산 지정의 취소에 관한 설명으로 옳지 않은 것은? 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal15')">①</span>
+                            국가유산청장은 지정의 과정에서 거짓 또는 부정한 방법이 있는 경우에는 그 지정을 취소하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal15')">②</span>
+                            국가유산청장은 청문 결과와 관계 전문가의 조사보고서를 검토하여 거짓 또는 부정한 방법에 해당하는지 여부를 판단해야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal15')">③</span>
+                            취소 여부의 결정은 국가유산위원회의 심의를 거쳐야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal15')">④</span>
+                            국가유산청장이 국가무형유산 지정을 취소한 때에는 그 취지와 내용을 관보에 고시하여야 한다. 
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal15" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal15')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제15조  <br> (지정 또는 인정의 취소) 국가유산청장은 제12조 및 제13조에 따른 지정 또는 제17조부터 제19조까지의 규정에 따른 인정의 과정에서 거짓 또는 부정한 방법이 있는 경우에는 이를 취소하여야 한다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- ✅ 2유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>16. 무형유산의 보전 및 진흥에 관한 법령상 국가유산청장은 일정한 경우 국가유산위원회의 심의를 거쳐 국가무형유산 지정을 해제할 수 있다. 해당 지정 해제 사유를 모두 고른 것은?
+                    </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+                        <p>ㄱ. 가치의 소멸</p>
+                        <p>ㄴ. 전승의 단절</p>
+                        <p>ㄷ. 전승의 불가능</p>
+                        <p>ㄹ. 소멸위험이 현저히 없어졌을 경우</p>                        
+                    </div>
+                    <div class="choices choices-horizontal" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal16')">①</span>
+                            ㄱ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal16')">②</span>
+                            ㄱ. ㄴ. ㄷ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal16')">③</span>
+                            ㄴ. ㄷ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal16')">④</span>
+                            ㄱ. ㄴ. ㄷ. ㄹ
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal16" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal16')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제16조 제1항 <br> (국가무형유산 등의 지정 해제) ① 국가유산청장은 국가무형유산 또는 국가긴급보호무형유산이 다음 각 호의 어느 하나에 해당하는 경우 국가유산위원회의 심의를 거쳐 그 지정을 해제할 수 있다.  
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>          
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>17. 무형유산의 보전 및 진흥에 관한 법령상 국가무형유산등의 지정 해제에 관한 설명으로 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal17')">①</span>
+                            국가무형유산의 지정 해제는 그 취지와 내용을 관보에 고시한 날부터 효력을 발생한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal17')">②</span>
+                            국가긴급보호무형유산의 지정은 소멸위험이 현저히 없어졌을 경우 해제할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal17')">③</span>
+                            국가무형유산등의 지정 해제는 국가유산위원회의 심의를 거쳐야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal17')">④</span>
+                            국가유산청장은 필요한 경우에는 국가무형유산의 지정 해제와 국가긴급보호무형유산의 지정 해제를 함께 할 수 있다. 
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal17" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal17')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제16조 제1항 <br> (국가무형유산 등의 지정 해제) ① 국가유산청장은 국가무형유산 또는 국가긴급보호무형유산이 다음 각 호의 어느 하나에 해당하는 경우 위원회의 심의를 거쳐 그 지정을 해제할 수 있다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>               
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>18. 무형유산의 보전 및 진흥에 관한 법령상 보유자 및 보유단체의 인정에 관한 내용이다. 규정과 다른 것은? 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal18')">①</span>
+                            국가유산청장은 국가무형유산을 지정하는 경우 해당 국가무형유산의 보유자, 보유단체를 인정할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal18')">②</span>
+                            보유단체는「민법」제32조에 따라 국가유산청장의 허가를 받아 설립된 비영리법인으로 한다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal18')">③</span>
+                            국가유산청장은 인정한 보유자, 보유단체 외에 해당 국가무형유산의 보유자, 보유단체를 추가로 인정할 수 있다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal18')">④</span>
+                            국가무형유산의 보유자 또는 보유단체 인정의 세부 기준과 기준별 배점 등은 국가유산청장이 정하여 고시한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal18" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal18')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제17조 제1항 본문 <br> (보유자 등의 인정) ① 국가유산청장은 국가무형유산을 지정하는 경우 해당 국가무형유산의 보유자, 보유단체를 인정하여야 한다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>19. 무형유산의 보전 및 진흥에 관한 법령상 국가유산청장이 국가무형유산의 보유자를 명예보유자로 인정하려는 경우 고려하여야 할 사항에 해당하지 않는 것은?  
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal19')">①</span>
+                            국가무형유산 보유자의 무형유산 전승활동 기간 및 실적 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal19')">②</span>
+                            국가무형유산 보유자의 무형유산 공개 행사 및 전수교육 실적 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal19')">③</span>
+                            국가무형유산 보유자의 전승활동 또는 전수교육 중에 무형유산의 기능ㆍ예능 또는 지식을 전형대로 체득ㆍ실현한 수준 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal19')">④</span>
+                            국가무형유산 보유자의 전수교육 또는 전승활동의 지속가능성
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal19" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal19')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 시행령 제17조 제1항 <br> (명예보유자의 인정) ① 국가유산청장은 법 제18조제1항에 따라 국가무형유산의 보유자를 명예보유자로 인정하려는 경우에는 다음 각 호의 사항을 모두 고려하여야 한다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>20. 무형유산의 보전 및 진흥에 관한 법령상 국가무형유산의 명예보유자에 관한 설명으로 옳지 않은 것은? 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal20')">①</span>
+                            국가유산청장은 명예보유자를 인정하는 경우 국가유산위원회의 심의를 거쳐야 한다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal20')">②</span>
+                            명예보유자 인정은 보유자가 신청하는 경우도 가능하다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal20')">③</span>
+                            국가무형유산 보유자는 명예보유자로 인정되는 경우에도 보유자 인정은 계속 유지된다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal20')">④</span>
+                            국가유산청장은 명예보유자에게 특별지원금을 지원할 수 있다.  
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal20" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal20')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제18조 제1항 <br>  ① 국가유산청장은 국가무형유산의 보유자가 다음 각 호의 어느 하나에 해당하는 경우 전수교육과 전승활동 업적을 고려하여 위원회의 심의를 거쳐 명예보유자로 인정할 수 있다. 이 경우 국가무형유산 보유자가 명예보유자로 인정되면 그 때부터 보유자의 인정은 해제된 것으로 본다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>21. 무형유산의 보전 및 진흥에 관한 법령상 전승교육사의 인정 등에 관한 설명으로 옳은 것은?   </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal21')">①</span>
+                            국가유산청장은 전승교육사를 인정하려면 국가유산위원회의 심의를 거쳐 전승교육사가 필요한 국가무형유산의 분야별 종목을 미리 선정해야 한다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal21')">②</span>
+                            국가유산청장은 국가무형유산의 전수교육을 실시하기 위하여 이수자 중에서 국가유산위원회의 심의를 거쳐 전승교육사를 인정할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal21')">③</span>
+                            전승교육사로 인정받으려면 국가무형유산의 이수자가 된 이후 5년 이상 전승활동을 한 사람어야 한다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal21')">④</span> 
+                            전승교육사가 명예보유자로 인정되는 경우 전수교육 또는 전승활동의 지속가능성이 있으면 전승교육사의 인정은 유지된다.       
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal21" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal21')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 시행령 제18조 제1항 <br>  (전승교육사의 인정) ① 국가유산청장은 법 제19조제1항에 따라 전승교육사를 인정하려면 위원회의 심의를 거쳐 전승교육사가 필요한 국가무형유산의 분야별 종목을 미리 선정해야 한다. 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>                
+                <!-- ✅ 2유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>22. 무형유산의 보전 및 진흥에 관한 법령의 내용이다. 규정과 다른 것을 모두 고른 것은?  </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+                        <p>ㄱ. 국가유산청장은 국가무형유산을 지정하려면 국가유산위원회의 심의를 거쳐 지정이 필요한 국가무형유산의 분야별 종목을 미리 선정해야 한다.</p>
+                        <p>ㄴ. 국가유산청장은 국가무형유산의 보유자, 보유단체를 인정하려면 국가유산위원회의 심의를 거쳐 보유자, 보유단체가 필요한 국가무형유산의 분야별 종목을 미리 선정해야 한다.</p>
+                        <p>ㄷ. 국가유산청장은 전승교육사를 인정하려면 국가유산위원회의 심의를 거쳐 전승교육사가 필요한 국가무형유산의 분야별 종목을 미리 선정해야 한다.</p>
+                        <p>ㄹ. 국가유산청장은 전수장학생을 선정하여 장학금을 지급하려면 국가유산위원회의 심의를 거쳐 장학금을 지급할 국가무형유산의 분야별 종목을 미리 선정해야 한다.</p>                        
+                    </div>
+                    <div class="choices choices-horizontal" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal22')">①</span>
+                            ㄱ. ㄴ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal22')">②</span>
+                            ㄱ. ㄴ. ㄹ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal22')">③</span>
+                            ㄴ. ㄷ. ㄹ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal22')">④</span>
+                            ㄷ. ㄹ
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal22" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal22')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 시행규칙 제2조, 시행령 제18, 24조  <br> 법조문 참조
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>23. 무형유산의 보전 및 진흥에 관한 법령상 전승교육사에 관한 내용 중 옳지 않은 것은? 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal23')">①</span>
+                            “전승교육사”란 이 법에 따라 인정되어 전수교육을 실시하는 사람을 말한다
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal23')">②</span>
+                            전수교육을 실시하는 전승교육사는 전수교육 계획서를 해당 연도 1월 31일까지 국가유산청장에게 제출해야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal23')">③</span>
+                            국가는 국가무형유산의 이수자 중에서 전승교육사의 추천을 받아 우수 이수자를 선정하여 필요한 지원을 할 수 있다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal23')">④</span>
+                            국가유산청장은 전승교육사의 신청이 있는 경우 전수교육과 전승활동 업적을 고려하여 국가유산위원회의 심의를 거쳐 명예보유자로 인정할 수 있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal23" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal23')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제18조 제2항 <br> ② 국가유산청장은 국가무형유산의 전승교육사가 다음 각 호의 어느 하나에 해당하는 경우 전형의 수준과 전승활동 업적을 고려하여 위원회의 심의를 거쳐 명예보유자로 인정할 수 있다. 이 경우 국가무형유산 전승교육사가 명예보유자로 인정되면 그 때부터 전승교육사의 인정은 해제된 것으로 본다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- ✅ 1유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>24. 무형유산의 보전 및 진흥에 관한 법령상 전승자 등의 결격사유에 관한 내용이다. 빈칸에 해당하는 것은?  </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+                        <p>o. 제15조에 따라 인정이 취소된 날 또는 제21조에 따른 <span>( ㄱ )</span> 부터 <span>( ㄴ )</span>이 지나지 아니한 사람은 국가무형유산의 보유자, 명예보유자 또는 전승교육사가 될 수 없다.  </p>                            
+                    </div>
+                    <div class="choices" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal24')">①</span>
+                            ㄱ: 인정 해제가 관보에 고시된 날, ㄴ: 3년 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal24')">②</span>
+                            ㄱ: 인정 해제가 관보에 고시된 날, ㄴ: 5년
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal24')">③</span>
+                            ㄱ: 인정 해제의 통지를 받은 날, ㄴ: 3년
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal24')">④</span>
+                            ㄱ: 인정 해제의 통지를 받은 날, ㄴ: 5년 
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal24" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal24')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제19조의2 제2호 <br>  2. 제15조에 따라 인정이 취소된 날 또는 제21조에 따른 인정 해제의 통지를 받은 날부터 5년이 지나지 아니한 사람
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>25. 무형유산의 보전 및 진흥에 관한 법령상 국가유산청장이 전승자 등에 대한 인정을 해제하여야 하는 경우에 해당하지 않은 것은? 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal25')">①</span>
+                            가치의 소멸로 국가무형유산의 지정이 해제된 경우
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal25')">②</span>
+                            보유자, 명예보유자 또는 전승교육사가 인정 해제의 통지를 받은 날부터 5년이 지나지 않은 경우
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal25')">③</span>
+                            신체상 또는 정신상의 장애 등으로 인하여 해당 국가무형유산의 보유자로 적당하지 아니한 경우 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal25')">④</span>
+                            국외로 이민을 가거나 외국 국적을 취득한 경우 
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal25" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal25')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제21조 제1항 <br> ① 국가유산청장은 국가무형유산의 보유자, 보유단체, 명예보유자 또는 전승교육사가 다음 각 호의 어느 하나에 해당하는 경우 위원회의 심의를 거쳐 인정을 해제할 수 있다. 다만, 제1호ㆍ제2호ㆍ제2호의2ㆍ제3호 및 제4호에 해당하는 경우 그 인정을 해제하여야 한다. 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>26. 무형유산의 보전 및 진흥에 관한 법령상 전승자 등의 인정 해제 사유에 해당하지 않는 것은? 
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal26')">①</span>
+                            전승의 단절ㆍ불가능으로 국가긴급보호무형유산의 지정이 해제된 경우
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal26')">②</span>
+                            보유단체가 해산된 경우
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal26')">③</span>
+                            전승교육사가 시ㆍ도무형유산의 보유자로 인정된 경우 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal26')">④</span>
+                            국가무형유산 보유자, 보유단체, 명예보유자 또는 전승교육사가 스스로 본인에 대한 인정 해제를 요청하는 경우 
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal26" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal26')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제21조 제1항 제4호 <br> 4. 제16조에 따라 국가무형유산의 지정이 해제된 경우 <br>
+                            참조; 시행령 제19조(전승자 등의 인정 해제) 
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>27. 무형유산의 보전 및 진흥에 관한 법령상 국가무형유산의 전승자 등의 인정 해제에 관한 설명으로 옳은 것은?  </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal27')">①</span>
+                            국가무형유산의 전승자 등의 인정 해제는 청문 대상이 아니다. 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal27')">②</span>
+                            국가무형유산의 지정이 해제되는 경우 해당 보유단체의 인정은 해제된 것으로 본다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal27')">③</span>
+                            국가유산청장은 전승교육사의 인정을 해제하려면 국가유산위원회에서 심의할 내용을 관보에 30일 이상 예고하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal27')">④</span> 
+                            인정의 해제는 그 인정의 전승자 등이 통지를 받은 날부터 효력을 발생한다.    
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal27" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal27')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제21조 제2항 <br> ② 제1항에 따른 인정의 해제에 관한 고시 및 통지와 그 효력 발생시기에 관하여는 제20조를 준용한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>              
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>28. 무형유산의 보전 및 진흥에 관한 법령상 국가유산청장이 국가유산위원회에서 심의할 내용을 관보에 30일 이상 예고하여야 하는 절차와 관계없는 것은?   
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal28')">①</span>
+                            국가무형유산, 국가긴급보호무형유산의 지정 
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal28')">②</span>
+                            보유자, 보유단체 인정의 해제
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal28')">③</span>
+                            명예보유자의 인정
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal28')">④</span>
+                            전승교육사 인정의 해제
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal28" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal28')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 시행규칙 제11조 제1항 <br> (국가무형유산 보유자등의 인정 해제 절차) ① 법 제21조에 따른 국가무형유산의 보유자등의 인정 해제 절차에 관하여는 제7조를 준용한다. 다만, 전승교육사의 인정 해제 절차에 관하여는 제5조를 준용하되, 이 경우 “취소”는 “해제”로 본다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- ✅ 2유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>29. 무형유산의 보전 및 진흥에 관한 법령상 정기조사의 대상을 모두 고른 것은?   </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+                        <p>ㄱ. 국가무형유산 보유자, 보유단체 및 전승교육사의 기능ㆍ예능 현황</p>
+                        <p>ㄴ. 전수교육 및 전승활동 현황</p>
+                        <p>ㄷ. 국가무형유산의 전승자 현황</p>
+                        <p>ㄹ. 지원된 전수교육에 필요한 경비의 관리ㆍ운영 현황</p> 
+                        <p>ㅁ. 전수교육시설 현황</p>                       
+                    </div>
+                    <div class="choices choices-horizontal" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal29')">①</span>
+                            ㄱ. ㄴ. ㄷ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal29')">②</span>
+                            ㄱ. ㄴ. ㄷ. ㄹ  
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal29')">③</span>
+                            ㄱ. ㄴ. ㄷ. ㄹ. ㅁ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal29')">④</span>
+                            ㄴ. ㄷ. ㄹ. ㅁ
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal29" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal29')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 시행령 제20조  <br> 제20조(정기조사) 법 제22조제1항에 따른 정기조사의 대상은 다음 각 호와 같다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>30. 무형유산의 보전 및 진흥에 관한 법령상 국가무형유산의 보호ㆍ육성에 관한 내용이다. 옳지 않은 것은?
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal30')">①</span>
+                            국가는 전통문화의 계승과 발굴을 위하여 국가무형유산을 보호ㆍ육성하여야 한다.   
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal30')">②</span>
+                            국가무형유산의 보전 및 진흥을 위하여 보유자, 보유단체 및 전승교육사는 해당 국가무형유산의 전수교육을 실시하여야 한다.  
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, false, 'answerModal30')">③</span>
+                            국가유산청장은 예산의 범위에서 전수교육에 필요한 경비 및 수당을 매월 지원한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal30')">④</span>
+                            국가는 국가무형유산의 이수자 중에서 보유자, 보유단체, 전승교육사 또는 전수교육학교의 추천을 받아 전수장학생을 선정하여 필요한 지원을 할 수 있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal30" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal30')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 무형유산의 보전 및 진흥에 관한 법률 제25조 제4항 <br> ④ 국가는 국가무형유산의 이수자 중에서 국가무형유산 보유자, 보유단체, 전승교육사 또는 제30조에 따른 전수교육학교의 추천을 받아 우수 이수자를 선정하여 필요한 지원을 할 수 있다. 이 경우 우수 이수자의 선정 방법 및 절차, 지원 등에 필요한 사항은 대통령령으로 정한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>              
+            </div>
+        </div>
+
+        <!-- 좌우 이동 버튼 -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+            <button onclick="goToPrev()" style="
+                width: 80px;
+                height: 35px;
+                font-size: 15px;
+                padding: 6px 10px;
+                background-color: #e8e7e7;
+                border: 1px solid #e8e7e7; /* 배경색과 동일하게 */
+                border-radius: 6px;">
+                ← 처음
+            </button>
+            <button onclick="goToNext()" style="
+                width: 80px;
+                height: 35px;
+                font-size: 15px;
+                padding: 6px 10px;
+                background-color: #e8e7e7;
+                border: 1px solid #e8e7e7;
+                border-radius: 6px;">
+                무형2 →
+            </button>
+        </div>
+        <!-- ✅ 저작권 문구 -->
+        <div style="text-align: center; margin-top: 30px;">
+            <p style="font-size: 13px; color: #999;">
+                ※ 이 모의고사 문제는 저작권 보호를 받으며, 무단 복제·배포·인용을 금합니다.
+            </p>
+        </div>
+    </div>
+    <script>
+        function goToPrev() {
+            // 이전 페이지 링크로 이동
+            window.location.href = "https://contents.premium.naver.com/2026/2024mocktest/contents/261207074314175mh";  // ← 원하는 URL로 교체
+        }
+
+        function goToNext() {
+            // 처음 페이지 링크로 이동
+            window.location.href = "mu2.html";  // ← 원하는 URL로 교체
+        }
+    </script>
+
+</body>
+
+</html>
